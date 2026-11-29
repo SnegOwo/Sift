@@ -1,5 +1,9 @@
 node_modules/
 dist/
+
+# Marketing site lives outside the product repository.
+/site/
+
 .env
 .env.local
 .data/
