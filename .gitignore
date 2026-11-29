@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.data/
+*.log
+.DS_Store
+Thumbs.db
+opencode-client-*.tgz
+.tmp-client/
+oc-*.js
+probe*.mjs
