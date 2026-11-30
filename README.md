@@ -17,6 +17,10 @@
   A local-first, read-only GitHub inbox with a direct handoff to OpenCode.
 </p>
 
+Sift turns review requests, your pull requests, issues, mentions and unread
+threads into one deduplicated row per `repo#number`. It reads GitHub, never
+writes to it, and keeps the context one click away from an OpenCode session.
+
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=flat-square" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node 20+" />
@@ -46,26 +50,7 @@
 
 <p align="center"><sub>Light and Ink. The screenshot follows the theme of your GitHub.</sub></p>
 
-Sift turns review requests, your pull requests, issues, mentions and unread
-threads into one deduplicated row per `repo#number`. It reads GitHub, never
-writes to it, and keeps the context one click away from an OpenCode session.
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <img src="docs/screenshots/looker.png" width="100%" alt="Looker" />
-      <sub><strong>Looker.</strong> Park outside work on its own shelf.</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="docs/screenshots/linear-issue.png" width="100%" alt="Create a Linear issue" />
-      <sub><strong>Linear.</strong> A real issue, only when you confirm.</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src="docs/screenshots/merged.png" width="100%" alt="Merged pull requests" />
-      <sub><strong>Merged.</strong> History that outlives the inbox.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center"><sub><a href="docs/screenshots/looker.png">Looker</a> · <a href="docs/screenshots/linear-issue.png">Linear</a> · <a href="docs/screenshots/merged.png">Merged</a></sub></p>
 
 ## Why Sift
 
