@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "./env";
 import path from "node:path";
 import express from "express";
 import {
@@ -8,6 +8,7 @@ import {
   fetchUserProfile,
   getTokenInfo,
   GitHubError,
+  resetGitHubCache,
 } from "./github";
 import {
   buildAgentPrompt,
@@ -35,8 +36,15 @@ import {
   removeLooker,
   unloadAllLooker,
 } from "./looker";
-import { createLinearIssue, getLinearOptions } from "./linear";
+import {
+  createLinearIssue,
+  getLinearOptions,
+  resetLinearCache,
+} from "./linear";
 import { getStartupStatus, setStartupEnabled } from "./startup";
+import { WEB_DIR } from "./env";
+import { SETUP_HTML } from "./setup-page";
+import { writeStoredCredentials } from "./vault";
 import type {
   AgentIntent,
   Comment,
@@ -62,6 +70,117 @@ app.use((req, res, next) => {
     return;
   }
   next();
+});
+
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=(), payment=()",
+  );
+  res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
+  next();
+});
+
+app.get("/setup", (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  );
+  res.type("html").send(SETUP_HTML);
+});
+
+app.post("/api/setup", async (req, res) => {
+  const githubToken =
+    typeof req.body?.githubToken === "string"
+      ? req.body.githubToken.trim()
+      : "";
+  const linearKey =
+    typeof req.body?.linearKey === "string" ? req.body.linearKey.trim() : "";
+
+  if (!githubToken) {
+    res.status(400).json({ error: "A GitHub token is required." });
+    return;
+  }
+  if (githubToken.length > 500 || linearKey.length > 500) {
+    res.status(400).json({ error: "That token is too long." });
+    return;
+  }
+
+  try {
+    const response = await fetch("https://api.github.com/user", {
+      headers: {
+        authorization: `bearer ${githubToken}`,
+        accept: "application/vnd.github+json",
+        "user-agent": "sift-local-inbox",
+      },
+      signal: AbortSignal.timeout(15_000),
+    });
+
+    if (!response.ok) {
+      res.status(400).json({
+        error:
+          response.status === 401
+            ? "GitHub rejected that token. Check that it is copied fully and has repo + notifications access."
+            : `GitHub returned HTTP ${response.status} while checking the token.`,
+      });
+      return;
+    }
+
+    const profile = (await response.json()) as { login?: string };
+
+    if (linearKey) {
+      const linear = await fetch("https://api.linear.app/graphql", {
+        method: "POST",
+        headers: {
+          authorization: linearKey,
+          "content-type": "application/json",
+          "user-agent": "sift-local-inbox",
+        },
+        body: JSON.stringify({ query: "query { viewer { id } }" }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const payload = (await linear.json().catch(() => null)) as
+        | { errors?: unknown }
+        | null;
+      if (!linear.ok || payload?.errors) {
+        res.status(400).json({ error: "Linear rejected that API key." });
+        return;
+      }
+    }
+
+    await writeStoredCredentials({
+      githubToken,
+      ...(linearKey ? { linearKey } : {}),
+    });
+    resetGitHubCache();
+    resetLinearCache();
+
+    res.json({
+      ok: true,
+      login: profile.login ?? null,
+      scopes: response.headers.get("x-oauth-scopes") ?? "",
+    });
+  } catch (error) {
+    res.status(500).json({
+      error:
+        error instanceof Error
+          ? `Could not store the credentials securely: ${error.message}`
+          : "Could not store the credentials securely.",
+    });
+  }
+});
+
+app.get("/", async (_req, res, next) => {
+  try {
+    await getTokenInfo();
+    next();
+  } catch {
+    res.redirect("/setup");
+  }
 });
 
 app.get("/api/health", async (_req, res) => {
@@ -427,7 +546,7 @@ app.post("/api/opencode/pair", async (_req, res) => {
 const isProduction = process.env.NODE_ENV === "production";
 
 if (isProduction) {
-  const dist = path.join(process.cwd(), "dist");
+  const dist = WEB_DIR;
   app.use(express.static(dist));
   app.use((req, res, next) => {
     if (req.method !== "GET" || req.path.startsWith("/api/")) return next();

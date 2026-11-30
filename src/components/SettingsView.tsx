@@ -400,11 +400,13 @@ export function SettingsView({
   const tokenLabel =
     health?.tokenSource === "environment"
       ? "GITHUB_TOKEN from .env"
-      : health?.tokenSource === "gh CLI"
-        ? "gh auth token (fallback)"
-        : health?.tokenError
-          ? health.tokenError
-          : "Checking…";
+      : health?.tokenSource === "Windows vault"
+        ? "Windows credential vault"
+        : health?.tokenSource === "gh CLI"
+          ? "gh auth token (fallback)"
+          : health?.tokenError
+            ? health.tokenError
+            : "Checking…";
 
   return (
     <div className="settings">

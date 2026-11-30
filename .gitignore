@@ -9,6 +9,8 @@ dist/
 .env
 .env.local
 .data/
+/release/
+/packaging/Sift.exe
 *.log
 .DS_Store
 Thumbs.db

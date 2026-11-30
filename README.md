@@ -372,6 +372,8 @@ element.
 - **Linear writes are explicit** and limited to non-YouTube teams.
 - **The agent is a helper, not a sandbox.** OpenCode shell commands run with your
   user's authority; GitHub writes ask first, but approving one can modify GitHub.
+- **No telemetry.** No analytics, crash reporting, update pings or third-party
+  scripts. The packaged build stores credentials with Windows DPAPI.
 
 ## Development
 

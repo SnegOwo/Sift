@@ -7,6 +7,8 @@ import type {
   LinearTeam,
   LinearCreatedIssue,
 } from "../shared/types";
+import { IS_PACKAGED } from "./env";
+import { getStoredLinearKey } from "./vault";
 
 const LINEAR_API = "https://api.linear.app/graphql";
 
@@ -15,16 +17,17 @@ interface GraphQLResponse<T> {
   errors?: Array<{ message: string; extensions?: { code?: string } }>;
 }
 
-function apiKey(): string | null {
+async function apiKey(): Promise<string | null> {
   const key = process.env.LINEAR_API_KEY?.trim();
-  return key || null;
+  if (key) return key;
+  return getStoredLinearKey();
 }
 
 async function graphql<T>(
   query: string,
   variables: Record<string, unknown> = {},
 ): Promise<T> {
-  const token = apiKey();
+  const token = await apiKey();
   if (!token) throw new Error("LINEAR_API_KEY is not configured.");
 
   const response = await fetch(LINEAR_API, {
@@ -83,6 +86,10 @@ let optionsCache:
   | { value: LinearOptions; at: number; token: string }
   | null = null;
 
+export function resetLinearCache() {
+  optionsCache = null;
+}
+
 const EMPTY_OPTIONS: LinearOptions = {
   configured: false,
   viewer: null,
@@ -96,12 +103,13 @@ const EMPTY_OPTIONS: LinearOptions = {
 };
 
 export async function getLinearOptions(): Promise<LinearOptions> {
-  const token = apiKey();
+  const token = await apiKey();
   if (!token) {
     return {
       ...EMPTY_OPTIONS,
-      error:
-        "Set LINEAR_API_KEY in .env to create issues from Sift. The key stays on the local server.",
+      error: IS_PACKAGED
+        ? "Add a Linear API key in Setup to create issues from Sift."
+        : "Set LINEAR_API_KEY in .env to create issues from Sift. The key stays on the local server.",
     };
   }
 

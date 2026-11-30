@@ -15,6 +15,8 @@ import type {
   SourceId,
 } from "../shared/types";
 import { mergeItems } from "../shared/inbox";
+import { IS_PACKAGED } from "./env";
+import { getStoredGithubToken } from "./vault";
 
 const execFileAsync = promisify(execFile);
 const API = "https://api.github.com";
@@ -54,6 +56,12 @@ export async function getTokenInfo(): Promise<{ token: string; source: string }>
     return tokenCache;
   }
 
+  const fromVault = await getStoredGithubToken();
+  if (fromVault) {
+    tokenCache = { token: fromVault, source: "Windows vault" };
+    return tokenCache;
+  }
+
   try {
     const { stdout } = await execFileAsync("gh", ["auth", "token"], {
       windowsHide: true,
@@ -67,7 +75,9 @@ export async function getTokenInfo(): Promise<{ token: string; source: string }>
     throw new GitHubError(
       "token_missing",
       "No GitHub token is available.",
-      "Set GITHUB_TOKEN in .env, or run `gh auth login` so the app can read `gh auth token`.",
+      IS_PACKAGED
+        ? "Open Setup and add a GitHub token."
+        : "Set GITHUB_TOKEN in .env, or run `gh auth login` so the app can read `gh auth token`.",
     );
   }
 }
@@ -77,7 +87,9 @@ function classifyHttpError(status: number, body: string): GitHubError {
     return new GitHubError(
       "token_invalid",
       "GitHub rejected the token.",
-      "The token may have expired. Run `gh auth login` or update GITHUB_TOKEN in .env.",
+      IS_PACKAGED
+        ? "The token may have expired. Open Setup and replace it."
+        : "The token may have expired. Run `gh auth login` or update GITHUB_TOKEN in .env.",
     );
   }
   if (status === 403 || status === 429) {
