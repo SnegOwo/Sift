@@ -1,13 +1,20 @@
 <p align="center">
-  <img src="public/logo.png" width="76" alt="Sift" />
+  <img src="docs/media/sift-loop-840.gif" width="840" alt="Sift — a chrome star turning over a dark field" />
 </p>
 
-<h1 align="center">Sift</h1>
+<p align="center">
+  <a href="docs/media/sift-trailer.mp4"><strong>Watch the 58-second trailer</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/media/sift-loop.mp4">10-second loop</a>
+</p>
+
+<p align="center"><sub>Product film · music: “stand”, free-for-profit j-pop type beat.</sub></p>
+
+<h1 align="center">A calmer GitHub.</h1>
 
 <p align="center">
-  <strong>Your GitHub, minus the noise.</strong><br />
-  A calm, local-first inbox for the work that actually needs you — with one-click handoff to
-  OpenCode and Linear.
+  <strong>Five streams in. One quiet inbox out.</strong><br />
+  A local-first, read-only GitHub inbox with a direct handoff to OpenCode.
 </p>
 
 <p align="center">
@@ -15,13 +22,14 @@
   <img src="https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node 20+" />
   <img src="https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/React-61dafb?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Windows-10%2F11-0078d4?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11" />
   <img src="https://img.shields.io/badge/local--first-yes-8b5cf6?style=flat-square" alt="Local-first" />
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-2ea44f?style=flat-square" alt="PRs welcome" /></a>
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="#features">Features</a> ·
+  <a href="#what-it-does">What it does</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="#security--privacy">Security</a> ·
@@ -37,6 +45,27 @@
 </p>
 
 <p align="center"><sub>Light and Ink. The screenshot follows the theme of your GitHub.</sub></p>
+
+Sift turns review requests, your pull requests, issues, mentions and unread
+threads into one deduplicated row per `repo#number`. It reads GitHub, never
+writes to it, and keeps the context one click away from an OpenCode session.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/screenshots/looker.png" width="100%" alt="Looker" />
+      <sub><strong>Looker.</strong> Park outside work on its own shelf.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/screenshots/linear-issue.png" width="100%" alt="Create a Linear issue" />
+      <sub><strong>Linear.</strong> A real issue, only when you confirm.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/screenshots/merged.png" width="100%" alt="Merged pull requests" />
+      <sub><strong>Merged.</strong> History that outlives the inbox.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Why Sift
 
@@ -78,18 +107,48 @@ for the app's own state. Neither is committed.
 
 </details>
 
-## Features
+## What it does
 
-| Feature | What it does |
-| --- | --- |
-| **One inbox** | Review requests, your PRs, assigned issues, mentions, comments and unread threads collapse into a single row per item. |
-| **Signal, not noise** | A red dot and label mark new comments, mentions and review requests; green marks unread approvals — on the exact row and in the rail. |
-| **Three calm panes** | Navigation, a reading list, and a detail pane with description, checks, labels, linked activity and comments. |
-| **OpenCode handoff** | Summarize, review the diff, draft a reply or find the code — the session starts with the item context and the checkout. |
-| **Looker** | Park outside work in a separate, read-only list. Bulk-load every open PR and issue from your mapped projects, then unload it all at once. |
-| **Linear issues** | Turn any item into a real issue in the **Dev** team with templates, labels, priority, state, project and assignee. Nothing is created until you confirm. |
-| **Merged history** | Your merged PRs stay readable with full description, comments, checks and review state. |
-| **Yours to style** | Light and Ink themes with a circular reveal, plus a dithered wallpaper engine. Off by default. |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/icons/inbox.svg" width="36" alt="" />
+      <h3>One inbox</h3>
+      <p>Review requests, your PRs, issues, mentions, comments and unread threads collapse into one row per item.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/icons/handoff.svg" width="36" alt="" />
+      <h3>OpenCode handoff</h3>
+      <p>Summarize, review the diff, draft a reply or find the code. The session starts with the item and the local checkout.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/icons/looker.svg" width="36" alt="" />
+      <h3>Looker</h3>
+      <p>A separate, read-only shelf for outside work. Bulk-load open PRs and issues from your mapped projects, then unload them all at once.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/icons/linear.svg" width="36" alt="" />
+      <h3>Linear issues</h3>
+      <p>Turn an item into a real Dev-team issue with templates, labels, priority, state, project and assignee. Nothing is created until you confirm.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/icons/merged.svg" width="36" alt="" />
+      <h3>Merged history</h3>
+      <p>Merged PRs stay readable with their description, comments, checks and review state — even after they leave the inbox.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/icons/theme.svg" width="36" alt="" />
+      <h3>Yours to style</h3>
+      <p>Light and Ink themes with a circular reveal, plus a dithered wallpaper engine. Quiet by default.</p>
+    </td>
+  </tr>
+</table>
+
+The sharp edges live in the details below.
 
 <details>
 <summary><strong>Looker</strong> — a parking lot for work that is not in your inbox</summary>
@@ -205,24 +264,14 @@ updated first, up to 100 items.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph machine["your machine"]
-    UI["React inbox<br/>localhost:8787"]
-    SRV["Express server<br/>tokens stay here"]
-    CLI["OpenCode CLI"]
-    CO["mapped checkout"]
-  end
+<p align="center">
+  <img src="docs/media/architecture.svg" width="960" alt="Sift architecture: GitHub is read through the local Sift server, the browser never sees tokens, OpenCode receives the checkout, and Linear writes only after confirmation." />
+</p>
 
-  GH["GitHub API<br/>read-only"]
-  LN["Linear API<br/>issues only"]
-
-  GH --> SRV
-  SRV --> UI
-  SRV <--> CLI
-  CLI --> CO
-  SRV --> LN
-```
+Sift runs as one local Node process. The React UI talks to it over localhost; the
+server owns the GitHub and Linear credentials, deduplicates the inbox and opens
+OpenCode sessions against the mapped checkout. GitHub is read-only. Linear is
+written only after an explicit confirmation.
 
 <details>
 <summary>Source layout</summary>

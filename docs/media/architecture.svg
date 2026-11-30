@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-labelledby="title desc">
+  <title id="title">Sift architecture</title>
+  <desc id="desc">GitHub is read through a local Sift server. The React inbox never sees tokens. OpenCode gets the mapped checkout. Linear receives a write only after confirmation.</desc>
+
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#8fa3b8" opacity="0.08"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#74aaff" stop-opacity="0.13"/>
+      <stop offset="55%" stop-color="#74aaff" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#74aaff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#020509" flood-opacity="0.45"/>
+    </filter>
+    <marker id="blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#74aaff"/>
+    </marker>
+    <marker id="green" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#7fd4b0"/>
+    </marker>
+    <marker id="violet" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#b49aff"/>
+    </marker>
+    <marker id="muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#5b6a7c"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="580" rx="20" fill="#0a0f15"/>
+  <rect width="1200" height="580" rx="20" fill="url(#dots)"/>
+  <rect width="1200" height="580" rx="20" fill="url(#glow)"/>
+  <rect x="0.6" y="0.6" width="1198.8" height="578.8" rx="19.4" fill="none" stroke="#223044"/>
+
+  <g font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <text x="56" y="52" fill="#7f93a9" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10" letter-spacing="2.6">SIFT / ARCHITECTURE</text>
+    <text x="56" y="94" fill="#f4f7fb" font-family="Georgia, 'Times New Roman', serif" font-size="34" letter-spacing="-0.6">One quiet machine.</text>
+    <text x="56" y="121" fill="#8fa3b8" font-size="12.5">Everything stays local except the APIs you already trust.</text>
+
+    <rect x="320" y="150" width="560" height="376" rx="18" fill="#74aaff" fill-opacity="0.025" stroke="#2a3a4d" stroke-dasharray="5 6"/>
+    <text x="344" y="176" fill="#7f93a9" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9" letter-spacing="2.2">YOUR MACHINE</text>
+
+    <!-- GitHub -->
+    <g filter="url(#soft)">
+      <rect x="48" y="220" width="240" height="104" rx="12" fill="#0f1a26" stroke="#223044"/>
+    </g>
+    <circle cx="68" cy="241" r="3" fill="#74aaff"/>
+    <text x="80" y="245" fill="#7f93a9" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8.5" letter-spacing="1.8">GITHUB</text>
+    <text x="68" y="275" fill="#f4f7fb" font-size="19" font-weight="600" letter-spacing="-0.3">GitHub API</text>
+    <text x="68" y="296" fill="#8fa3b8" font-size="10.5">read-only · GET + GraphQL</text>
+    <text x="68" y="311" fill="#5f7d9e" font-size="9.5">no unread is ever cleared</text>
+
+    <!-- Linear -->
+    <g filter="url(#soft)">
+      <rect x="912" y="220" width="240" height="104" rx="12" fill="#0f1a26" stroke="#223044"/>
+    </g>
+    <circle cx="932" cy="241" r="3" fill="#7fd4b0"/>
+    <text x="944" y="245" fill="#7f93a9" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8.5" letter-spacing="1.8">LINEAR</text>
+    <text x="932" y="275" fill="#f4f7fb" font-size="19" font-weight="600" letter-spacing="-0.3">Linear API</text>
+    <text x="932" y="296" fill="#8fa3b8" font-size="10.5">explicit · create issue</text>
+    <text x="932" y="311" fill="#6e8f80" font-size="9.5">nothing exists until you confirm</text>
+
+    <!-- Inbox UI -->
+    <g filter="url(#soft)">
+      <rect x="420" y="184" width="360" height="76" rx="12" fill="#101b27" stroke="#26384b"/>
+    </g>
+    <circle cx="440" cy="204" r="3" fill="#74aaff"/>
+    <text x="452" y="208" fill="#7f93a9" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8.5" letter-spacing="1.8">BROWSER</text>
+    <text x="440" y="235" fill="#f4f7fb" font-size="17" font-weight="600" letter-spacing="-0.2">React inbox</text>
+    <text x="586" y="235" fill="#8fa3b8" font-size="10">localhost:8787</text>
+    <text x="440" y="251" fill="#5b6a7c" font-size="9.5">tokens never cross this line</text>
+
+    <!-- Sift server -->
+    <g filter="url(#soft)">
+      <rect x="440" y="300" width="320" height="104" rx="12" fill="#132130" stroke="#3a526b"/>
+    </g>
+    <circle cx="460" cy="320" r="4" fill="#74aaff"/>
+    <circle cx="460" cy="320" r="8" fill="none" stroke="#74aaff" stroke-opacity="0.25"/>
+    <text x="476" y="324" fill="#8fc2ff" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8.5" letter-spacing="1.8">LOCAL SERVER</text>
+    <text x="460" y="354" fill="#f4f7fb" font-size="20" font-weight="600" letter-spacing="-0.3">Sift</text>
+    <text x="512" y="354" fill="#8fa3b8" font-size="10.5">Express + GraphQL</text>
+    <text x="460" y="375" fill="#8fa3b8" font-size="10.5">127.0.0.1 · tokens stay here</text>
+    <text x="460" y="390" fill="#5b6a7c" font-size="9.5">read GitHub · merge · sort · hand off</text>
+
+    <!-- OpenCode -->
+    <g filter="url(#soft)">
+      <rect x="356" y="436" width="240" height="78" rx="12" fill="#0f1a26" stroke="#223044"/>
+    </g>
+    <circle cx="376" cy="456" r="3" fill="#b49aff"/>
+    <text x="388" y="460" fill="#7f93a9" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8.5" letter-spacing="1.8">LOCAL AGENT</text>
+    <text x="376" y="487" fill="#f4f7fb" font-size="16" font-weight="600" letter-spacing="-0.2">OpenCode</text>
+    <text x="376" y="504" fill="#8fa3b8" font-size="9.5">orchestrator session</text>
+
+    <!-- Checkout -->
+    <g filter="url(#soft)">
+      <rect x="632" y="436" width="236" height="78" rx="12" fill="#0f1a26" stroke="#223044"/>
+    </g>
+    <circle cx="652" cy="456" r="3" fill="#7fd4b0"/>
+    <text x="664" y="460" fill="#7f93a9" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8.5" letter-spacing="1.8">MAPPED FOLDER</text>
+    <text x="652" y="487" fill="#f4f7fb" font-size="16" font-weight="600" letter-spacing="-0.2">Your checkout</text>
+    <text x="652" y="504" fill="#8fa3b8" font-size="9.5">git status · diff · files</text>
+
+    <!-- Arrows -->
+    <path d="M292 272 L432 340" fill="none" stroke="#74aaff" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#blue)"/>
+    <text x="328" y="294" fill="#74aaff" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8.5" letter-spacing="1">READ</text>
+
+    <path d="M768 340 L908 272" fill="none" stroke="#7fd4b0" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="4 5" marker-end="url(#green)"/>
+    <text x="788" y="296" fill="#7fd4b0" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8.5" letter-spacing="1">ON CONFIRM</text>
+
+    <path d="M600 264 L600 296" fill="none" stroke="#74aaff" stroke-opacity="0.7" stroke-width="1.4" marker-start="url(#blue)" marker-end="url(#blue)"/>
+    <text x="610" y="286" fill="#74aaff" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8" letter-spacing="1">SSE</text>
+
+    <path d="M536 406 L492 430" fill="none" stroke="#b49aff" stroke-opacity="0.7" stroke-width="1.4" marker-end="url(#violet)"/>
+    <text x="468" y="424" fill="#b49aff" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8" letter-spacing="1">SESSION</text>
+
+    <path d="M600 474 L628 474" fill="none" stroke="#5b6a7c" stroke-width="1.4" marker-end="url(#muted)"/>
+    <text x="598" y="464" fill="#8fa3b8" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8" letter-spacing="1">CONTEXT</text>
+
+    <!-- Legend -->
+    <circle cx="60" cy="554" r="3" fill="#74aaff"/>
+    <text x="70" y="558" fill="#8fa3b8" font-size="10">read</text>
+    <circle cx="138" cy="554" r="3" fill="#7fd4b0"/>
+    <text x="148" y="558" fill="#8fa3b8" font-size="10">confirmed write</text>
+    <circle cx="282" cy="554" r="3" fill="#b49aff"/>
+    <text x="292" y="558" fill="#8fa3b8" font-size="10">local agent</text>
+    <text x="1136" y="558" fill="#4e6076" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="8" letter-spacing="2" text-anchor="end">SIFT</text>
+  </g>
+</svg>
