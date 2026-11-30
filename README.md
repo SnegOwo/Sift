@@ -37,7 +37,8 @@ writes to it, and keeps the context one click away from an OpenCode session.
   <a href="#architecture">Architecture</a> ·
   <a href="#configuration">Configuration</a> ·
   <a href="#security--privacy">Security</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a>
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="https://sift-website-kohl.vercel.app/">Website</a>
 </p>
 
 <p align="center">
