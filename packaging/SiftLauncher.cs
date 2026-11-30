@@ -8,6 +8,15 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+using System.Reflection;
+
+[assembly: AssemblyTitle("Sift")]
+[assembly: AssemblyDescription("Sift desktop launcher")]
+[assembly: AssemblyProduct("Sift")]
+[assembly: AssemblyCompany("Sneg HQ")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 Sneg HQ")]
+[assembly: AssemblyVersion("0.1.0.0")]
+[assembly: AssemblyFileVersion("0.1.0.0")]
 
 namespace Sift
 {

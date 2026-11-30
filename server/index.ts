@@ -547,6 +547,14 @@ const isProduction = process.env.NODE_ENV === "production";
 
 if (isProduction) {
   const dist = WEB_DIR;
+  app.use((req, res, next) => {
+    if (req.path.startsWith("/setup")) return next();
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    );
+    next();
+  });
   app.use(express.static(dist));
   app.use((req, res, next) => {
     if (req.method !== "GET" || req.path.startsWith("/api/")) return next();
