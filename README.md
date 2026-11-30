@@ -374,8 +374,8 @@ signals and the L-shape detector.
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for
 the dev workflow and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community
-expectations. Security issues go through the private
-[advisory form](https://github.com/SnegOwo/Sift/security/advisories/new).
+expectations. Security issues go to
+[dev@sneg.dev](mailto:dev@sneg.dev).
 
 ## License
 

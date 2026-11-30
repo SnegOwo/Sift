@@ -1,8 +1,8 @@
 # Contributing to Sift
 
-Thanks for taking the time to help. Sift is a small, local-first app, and the
-best contributions are focused: a clear bug report, a small fix, or a feature
-that fits the existing calm, read-only design.
+Thanks for taking the time to help. Sift is a small, local-first app maintained
+by Sneg HQ, and the best contributions are focused: a clear bug report, a small
+fix, or a feature that fits the existing calm, read-only design.
 
 By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -13,7 +13,8 @@ By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
   shape before you spend time on it. Sift deliberately stays small and quiet;
   not every good idea belongs in the inbox.
 - **Security issues** — please do not open a public issue. Report them
-  privately through GitHub's [security advisory
+  privately to [dev@sneg.dev](mailto:dev@sneg.dev) or through GitHub's
+  [security advisory
   form](https://github.com/SnegOwo/Sift/security/advisories/new).
 
 ## Setup

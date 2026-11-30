@@ -1,8 +1,10 @@
 node_modules/
 dist/
 
-# Marketing site lives outside the product repository.
+# Marketing site and motion assets live outside the product repository.
 /site/
+/motion/
+/docs/media/
 
 .env
 .env.local
